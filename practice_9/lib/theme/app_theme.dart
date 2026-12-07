@@ -60,7 +60,7 @@ abstract final class AppTheme {
         style: ElevatedButton.styleFrom(
           backgroundColor: colors.primary,
           foregroundColor: colors.onPrimary,
-          textStyle: const TextStyle(fontSize: 18),
+          textStyle: theme.textTheme.labelLarge?.copyWith(fontSize: 18),
           shape: buttonShape,
         ),
       ),
