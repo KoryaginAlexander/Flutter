@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
+
 import '../models/archiver.dart';
 import 'archiver_database.dart' as db;
 
@@ -33,14 +34,16 @@ class ArchiversRepository {
     required String image,
     required IconData icon,
   }) {
-    return _db.into(_db.archivers).insert(
-      db.ArchiversCompanion.insert(
-        name: name,
-        description: description,
-        image: image,
-        iconCode: icon.codePoint,
-      ),
-    );
+    return _db
+        .into(_db.archivers)
+        .insert(
+          db.ArchiversCompanion.insert(
+            name: name,
+            description: description,
+            image: image,
+            iconCode: icon.codePoint,
+          ),
+        );
   }
 
   /// Обновление описания архиватора по идентификатору.

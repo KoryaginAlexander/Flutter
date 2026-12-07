@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../widgets/text_field.dart';
 
+import '../widgets/text_field.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -28,9 +28,8 @@ class _ProfilePageState extends State<ProfilePage> {
   void _save() {
     if (_formKey.currentState?.validate() ?? false) {
       FocusScope.of(context).unfocus();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Профиль сохранён')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Профиль сохранён')));
     }
   }
 
@@ -40,10 +39,21 @@ class _ProfilePageState extends State<ProfilePage> {
       backgroundColor: const Color(0xFFF1F8E9),
       bottomNavigationBar: NavigationBar(
         selectedIndex: 1,
-        onDestinationSelected: (index) { if (index == 0) Navigator.pop(context); },
+        onDestinationSelected: (index) {
+          if (index == 0) {
+            Navigator.pop(context);
+          }
+        },
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Главная'),
-          NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Профиль'),
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            label: 'Главная',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Профиль',
+          ),
         ],
       ),
       body: SafeArea(
@@ -64,7 +74,9 @@ class _ProfilePageState extends State<ProfilePage> {
                         'Профиль',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                            fontSize: 28, fontWeight: FontWeight.bold),
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 48),
@@ -128,8 +140,10 @@ class _ProfilePageState extends State<ProfilePage> {
                         borderRadius: BorderRadius.circular(28),
                       ),
                     ),
-                    child:
-                        const Text('Сохранить', style: TextStyle(fontSize: 18)),
+                    child: const Text(
+                      'Сохранить',
+                      style: TextStyle(fontSize: 18),
+                    ),
                   ),
                 ),
               ],
@@ -142,9 +156,7 @@ class _ProfilePageState extends State<ProfilePage> {
 }
 
 void main() {
-  runApp(const MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: ProfilePage(),
-  ));
+  runApp(
+    const MaterialApp(debugShowCheckedModeBanner: false, home: ProfilePage()),
+  );
 }
-

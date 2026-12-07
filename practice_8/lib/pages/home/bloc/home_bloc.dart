@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+
 import '../../../data/archivers_repository.dart';
 import '../../../models/archiver.dart';
 
@@ -17,7 +18,10 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<LoadArchivers>(_onLoadArchivers);
   }
 
-  Future<void> _onLoadArchivers(LoadArchivers event, Emitter<HomeState> emit) async {
+  Future<void> _onLoadArchivers(
+    LoadArchivers event,
+    Emitter<HomeState> emit,
+  ) async {
     emit(const HomeLoading());
     try {
       final archivers = await repository.fetchArchivers();

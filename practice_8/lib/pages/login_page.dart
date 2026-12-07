@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../widgets/text_field.dart';
 import '../routes.dart';
-
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -42,8 +42,11 @@ class _LoginPageState extends State<LoginPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 40),
-                const Icon(Icons.lock_open_rounded,
-                    size: 56, color: Color(0xFF558B2F)),
+                const Icon(
+                  Icons.lock_open_rounded,
+                  size: 56,
+                  color: Color(0xFF558B2F),
+                ),
                 const SizedBox(height: 16),
                 const Text(
                   'Добро пожаловать!',
@@ -101,7 +104,8 @@ class _LoginPageState extends State<LoginPage> {
                     children: [
                       const Text('Нет аккаунта? '),
                       GestureDetector(
-                        onTap: () => Navigator.of(context).pushNamed(Routes.register),
+                        onTap: () =>
+                            Navigator.of(context).pushNamed(Routes.register),
                         child: const Text(
                           'Зарегистрируйтесь',
                           style: TextStyle(
@@ -123,9 +127,7 @@ class _LoginPageState extends State<LoginPage> {
 }
 
 void main() {
-  runApp(const MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: LoginPage(),
-  ));
+  runApp(
+    const MaterialApp(debugShowCheckedModeBanner: false, home: LoginPage()),
+  );
 }
-

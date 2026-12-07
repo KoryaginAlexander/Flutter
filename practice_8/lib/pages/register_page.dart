@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../widgets/text_field.dart';
 
 class RegisterPage extends StatefulWidget {
@@ -96,8 +97,10 @@ class _RegisterPageState extends State<RegisterPage> {
                         borderRadius: BorderRadius.circular(28),
                       ),
                     ),
-                    child: const Text('Зарегистрироваться',
-                        style: TextStyle(fontSize: 18)),
+                    child: const Text(
+                      'Зарегистрироваться',
+                      style: TextStyle(fontSize: 18),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 28),
@@ -127,9 +130,7 @@ class _RegisterPageState extends State<RegisterPage> {
 }
 
 void main() {
-  runApp(const MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: RegisterPage(),
-  ));
+  runApp(
+    const MaterialApp(debugShowCheckedModeBanner: false, home: RegisterPage()),
+  );
 }
-

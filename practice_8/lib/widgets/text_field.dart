@@ -39,8 +39,9 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
   // Регулярные выражения для проверки значений
   static final RegExp _nameReg = RegExp(r'^[A-Za-zА-Яа-яЁё\s]+$');
   static final RegExp _emailReg = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
-  static final RegExp _passReg =
-      RegExp(r'^(?=.*[A-Za-zА-Яа-яЁё])(?=.*\d)(?=.*[+_\-]).{6,}$');
+  static final RegExp _passReg = RegExp(
+    r'^(?=.*[A-Za-zА-Яа-яЁё])(?=.*\d)(?=.*[+_\-]).{6,}$',
+  );
 
   String? _validate(String? value) {
     if (value == null || value.trim().isEmpty) {
@@ -95,8 +96,9 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       obscureText: _isPassword && _obscure,
       keyboardType: _keyboard,
       // Переход фокуса к следующему полю
-      textInputAction:
-          widget.isLast ? TextInputAction.done : TextInputAction.next,
+      textInputAction: widget.isLast
+          ? TextInputAction.done
+          : TextInputAction.next,
       onEditingComplete: () {
         if (widget.isLast) {
           FocusScope.of(context).unfocus();
@@ -110,14 +112,18 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
         hintText: widget.hintText,
         filled: true,
         fillColor: Colors.white,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 16,
+        ),
         prefixIcon: Icon(widget.prefixIcon, color: const Color(0xFF558B2F)),
         // ExcludeFocus: иконка не участвует в переходе фокуса между полями
         suffixIcon: _isPassword
             ? ExcludeFocus(
                 child: IconButton(
-                  icon:
-                      Icon(_obscure ? Icons.visibility_off : Icons.visibility),
+                  icon: Icon(
+                    _obscure ? Icons.visibility_off : Icons.visibility,
+                  ),
                   onPressed: () => setState(() => _obscure = !_obscure),
                 ),
               )
